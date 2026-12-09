@@ -57,19 +57,19 @@
     position: absolute;
     /* SVG (recorte justo, borda esquerda do "v" até o "u" = 677 unidades,
        topo = topo do pingo do "i"): */
-    font: 600 calc(var(--w) * 52 / 677)/1 var(--texto);
+    font: 600 calc(var(--w) * 36 / 677)/1 var(--texto);
     left: -.06em;          /* compensa o respiro lateral do "s" */
-    top: .02em;            /* linha de base quase encostando no topo do "v" */
-    letter-spacing: .32em;
+    top: .42em;            /* linha de base quase encostando no topo do "v" */
+    letter-spacing: .5em;
     text-transform: lowercase;
     white-space: nowrap;
   }
   /* PNG provisório: o recorte tem 700 unidades de largura e sobra
      11 à esquerda e 13 em cima, então o "studio" desloca junto. */
   .logo-crop + .studio {
-    font-size: calc(var(--w) * 52 / 700);
-    left: .15em;           /* 11 / 52 - .06em */
-    top: .27em;            /* .02em + 13 / 52 */
+    font-size: calc(var(--w) * 36 / 700);
+    left: .25em;           /* 11 / 36 - .06em */
+    top: .78em;            /* .42em + 13 / 36 */
   }
   .logo-h1 { margin: 0; line-height: 0; }
   .logo { display: block; height: auto; width: 100%; }
