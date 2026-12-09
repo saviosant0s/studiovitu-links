@@ -43,22 +43,33 @@
 
   /* ---------- topo ---------- */
   header { text-align: center; padding: 3vh 0 4vh; }
+  /* logo + "studio": bloco com a largura da logo; "studio" alinhado à esquerda,
+     começando onde começa o "v". column-reverse deixa o h1 antes no HTML. */
+  .marca {
+    display: flex;
+    flex-direction: column-reverse;
+    width: min(72vw, 280px);
+    margin: 0 auto;
+    text-align: left;
+  }
   .studio {
     display: block;
-    margin: 0 0 6px .55em; /* compensa o letter-spacing da última letra */
+    margin: 0 0 6px;
     font: 600 12px/1 var(--texto);
     letter-spacing: .55em;
     text-transform: lowercase;
   }
-  h1 { margin: 0; line-height: 0; }
-  .logo { display: block; height: auto; width: min(72vw, 280px); margin: 0 auto; }
+  /* no PNG o "v" começa 11 px depois do início do recorte (x 201 vs 190, de 700 px).
+     padding em % é relativo à largura do bloco = largura da logo. No SVG (sem sobra) fica 0. */
+  .logo-crop + .studio { padding-left: 1.5714%; }
+  .logo-h1 { margin: 0; line-height: 0; }
+  .logo { display: block; height: auto; width: 100%; }
   /* Recorte da logo PNG provisória (1080x1080): mostra só a área do "vitu"
      (x 190–890, y 410–670 no PNG). Ao trocar pelo SVG, esse wrapper sai junto. */
   .logo-crop {
     display: block;
-    width: min(72vw, 280px);
+    width: 100%;
     aspect-ratio: 700 / 260;
-    margin: 0 auto;
     overflow: hidden;
   }
   .logo-crop img {
@@ -188,12 +199,12 @@
 <body>
 <main>
   <header>
-    <span class="studio in" style="--i:0">studio</span>
-    <h1 class="in" style="--i:1">
+    <div class="marca">
       <!-- LOGO: pra usar o SVG, troque só a linha abaixo por:
-           <img class="logo" src="assets/logo.svg" alt="vitu"> -->
-      <span class="logo-crop"><img src="assets/logo.png" alt="vitu" width="1080" height="1080"></span>
-    </h1>
+           <h1 class="logo-h1 in" style="--i:1"><img class="logo" src="assets/logo.svg" alt="vitu"></h1> -->
+      <h1 class="logo-h1 logo-crop in" style="--i:1"><img src="assets/logo.png" alt="vitu" width="1080" height="1080"></h1>
+      <span class="studio in" style="--i:0">studio</span>
+    </div>
     <p class="tagline in" style="--i:2">Social media e identidade visual. <strong>Artes que viram assunto.</strong></p>
   </header>
 
