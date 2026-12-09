@@ -43,25 +43,34 @@
 
   /* ---------- topo ---------- */
   header { text-align: center; padding: 3vh 0 4vh; }
-  /* logo + "studio": bloco com a largura da logo; "studio" alinhado à esquerda,
-     começando onde começa o "v". column-reverse deixa o h1 antes no HTML. */
+  /* logo + "studio": o "studio" fica sobreposto à logo, no vão acima do "v",
+     na faixa do pingo do "i" e do topo do "t". Tudo em em, proporcional à logo:
+     o font-size do "studio" é uma fração da largura da logo (--w). */
   .marca {
-    display: flex;
-    flex-direction: column-reverse;
-    width: min(72vw, 280px);
+    --w: min(72vw, 280px);
+    position: relative;
+    width: var(--w);
     margin: 0 auto;
     text-align: left;
   }
   .studio {
-    display: block;
-    margin: 0 0 6px;
-    font: 600 12px/1 var(--texto);
-    letter-spacing: .55em;
+    position: absolute;
+    /* SVG (recorte justo, borda esquerda do "v" até o "u" = 677 unidades,
+       topo = topo do pingo do "i"): */
+    font: 600 calc(var(--w) * 52 / 677)/1 var(--texto);
+    left: -.06em;          /* compensa o respiro lateral do "s" */
+    top: .02em;            /* linha de base quase encostando no topo do "v" */
+    letter-spacing: .32em;
     text-transform: lowercase;
+    white-space: nowrap;
   }
-  /* no PNG o "v" começa 11 px depois do início do recorte (x 201 vs 190, de 700 px).
-     padding em % é relativo à largura do bloco = largura da logo. No SVG (sem sobra) fica 0. */
-  .logo-crop + .studio { padding-left: 1.5714%; }
+  /* PNG provisório: o recorte tem 700 unidades de largura e sobra
+     11 à esquerda e 13 em cima, então o "studio" desloca junto. */
+  .logo-crop + .studio {
+    font-size: calc(var(--w) * 52 / 700);
+    left: .15em;           /* 11 / 52 - .06em */
+    top: .27em;            /* .02em + 13 / 52 */
+  }
   .logo-h1 { margin: 0; line-height: 0; }
   .logo { display: block; height: auto; width: 100%; }
   /* Recorte da logo PNG provisória (1080x1080): mostra só a área do "vitu"
@@ -232,7 +241,7 @@
     </div>
   </nav>
 
-  <footer class="in" style="--i:7">Valença - BA · <span id="ano">2026</span></footer>
+  <footer class="in" style="--i:7">© <span id="ano">2026</span> Studio Vitu</footer>
 </main>
 <script>
   // ano atual no rodapé
