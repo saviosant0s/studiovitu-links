@@ -2,12 +2,10 @@
 
 Página única (`index.html`) para o link da bio do @studiovitu.
 
-## Trocar a logo PNG pelo SVG
-Em `index.html`, troque a linha
-`<h1 class="logo-h1 logo-crop ..."><img src="assets/logo.png" ...></h1>`
-por
-`<h1 class="logo-h1 in" style="--i:1"><img class="logo" src="assets/logo.svg" alt="vitu"></h1>`
-(o modelo da linha nova está no comentário logo acima dela).
+## Logo
+`assets/logo.svg` é a logo do site (já com o "studio" sobre o "v").
+`assets/logo.png` fica só como ícone da aba e imagem de prévia do link.
 
-## Publicar no GitHub Pages
+## Publicação
+GitHub Pages (branch `main`, pasta raiz), no domínio https://studiovitu.com.br (arquivo `CNAME`).
 Settings → Pages → Source: *Deploy from a branch* → branch `main`, pasta `/ (root)`.
