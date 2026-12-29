@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tem uma ideia? · Studio Vitu</title>
+<meta name="description" content="Tem uma ideia guardada aí? Se for boa e couber no Studio Vitu, a gente produz e posta em colaboração.">
+<meta name="theme-color" content="#F6EFE0">
+<meta property="og:title" content="Tem uma ideia guardada aí?">
+<meta property="og:description" content="Se for boa e couber no Studio Vitu, a gente produz e posta em colaboração.">
+<meta property="og:image" content="https://studiovitu.com.br/assets/logo.png">
+<meta property="og:url" content="https://studiovitu.com.br/ideia/">
+<link rel="canonical" href="https://studiovitu.com.br/ideia/">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preload" href="../assets/jost-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=1">
+</head>
+<body>
+<main>
+  <a href="../" aria-label="Studio Vitu, voltar pro início" style="display:inline-block"><img class="logo" src="../assets/logo.svg" alt="" width="677" height="234"></a>
+
+  <div class="chamada">
+    <h1 class="forte">Tem uma ideia guardada aí?</h1>
+    <div class="pote" aria-hidden="true">
+      <img src="../assets/pote-vidro.webp" alt="">
+      <img class="palavra" src="../assets/pote-ideia.webp" alt="">
+      <img class="tampa" src="../assets/pote-tampa.webp" alt="">
+    </div>
+  </div>
+
+  <div class="abertura">
+    <p>Se a ideia for boa e couber no Studio Vitu, eu produzo contigo, sem custo, e a gente posta em colaboração.</p>
+    <p>Não é orçamento e não é serviço: é ideia que vira arte. Eu avalio cada uma e escolho as que fazem sentido pro perfil, sem promessa de fazer todas.</p>
+    <p class="forte">Conta tua ideia aqui embaixo:</p>
+  </div>
+
+  <form id="ideia" novalidate>
+    <div class="campo">
+      <label for="nome">Teu nome</label>
+      <input type="text" id="nome" autocomplete="name" autocapitalize="words" maxlength="80" aria-required="true" aria-describedby="falta-nome">
+      <p class="aviso" id="falta-nome">Faltou teu nome.</p>
+    </div>
+
+    <div class="campo">
+      <label for="arroba">Teu @ do Instagram</label>
+      <input type="text" id="arroba" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" aria-required="true" aria-describedby="falta-arroba">
+      <p class="aviso" id="falta-arroba">Faltou teu @.</p>
+    </div>
+
+    <div class="campo">
+      <label for="texto">Qual é a ideia?</label>
+      <textarea id="texto" rows="5" maxlength="1500" placeholder="conta em poucas linhas o que tu imagina" aria-required="true" aria-describedby="falta-texto"></textarea>
+      <p class="aviso" id="falta-texto">Faltou contar a ideia.</p>
+    </div>
+
+    <fieldset class="campo">
+      <legend>Formato que tu imagina</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="formato" value="post"><span>post</span></label>
+        <label><input type="radio" name="formato" value="carrossel"><span>carrossel</span></label>
+        <label><input type="radio" name="formato" value="vídeo"><span>vídeo</span></label>
+        <label><input type="radio" name="formato" value="animação"><span>animação</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="campo">
+      <legend>Tu já tem algum material (foto, vídeo, texto) ou é só a ideia?</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="material" value="já tenho"><span>já tenho material</span></label>
+        <label><input type="radio" name="material" value="é só a ideia"><span>é só a ideia</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="campo">
+      <legend>Quer aparecer como collab no post?</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="collab" value="sim"><span>sim</span></label>
+        <label><input type="radio" name="collab" value="não"><span>não</span></label>
+      </div>
+    </fieldset>
+
+    <button class="botao" type="submit">
+      <svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+      <span>Enviar pelo WhatsApp</span>
+      <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h10.6l-4.3-4.3L12.7 5.3 19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
+    </button>
+    <p class="denovo" id="denovo" hidden>O WhatsApp não abriu? <a href="#" id="link">Toca aqui</a>.</p>
+  </form>
+
+  <footer class="rodape">© <span id="ano">2026</span> Studio Vitu</footer>
+</main>
+
+<script>
+(function () {
+  // Número que recebe as ideias (55 + DDD + número). Pra trocar, é só aqui.
+  var WHATSAPP = '5575988926392';
+
+  var form = document.getElementById('ideia');
+  var campos = ['nome', 'arroba', 'texto'].map(function (id) { return document.getElementById(id); });
+  var escolhas = ['formato', 'material', 'collab'];
+
+  function marcado(nome) {
+    var i = form.querySelector('input[name="' + nome + '"]:checked');
+    return i ? i.value : '';
+  }
+  // aceita "fulano", "@fulano" ou o link do perfil colado
+  function arroba(v) {
+    v = v.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/[\/?#].*$/, '').replace(/^@+/, '').trim();
+    return v ? '@' + v : '';
+  }
+  function valor(c) { return c.id === 'arroba' ? arroba(c.value) : c.value.trim(); }
+  function avisa(c, falta) {
+    c.parentNode.classList.toggle('faltou', falta);
+    if (falta) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+  }
+
+  // Guarda o que foi digitado só nesta aba: se a pessoa for no WhatsApp e voltar, está tudo lá.
+  function guarda() {
+    try {
+      var d = {};
+      campos.forEach(function (c) { d[c.id] = c.value; });
+      escolhas.forEach(function (n) { d[n] = marcado(n); });
+      sessionStorage.setItem('ideia', JSON.stringify(d));
+    } catch (e) {}
+  }
+  try {
+    var d = JSON.parse(sessionStorage.getItem('ideia') || '{}');
+    campos.forEach(function (c) { if (d[c.id] && !c.value) c.value = d[c.id]; });
+    escolhas.forEach(function (n) {
+      form.querySelectorAll('input[name="' + n + '"]').forEach(function (i) { if (i.value === d[n]) i.checked = true; });
+    });
+  } catch (e) {}
+
+  form.addEventListener('input', function (e) {
+    if (campos.indexOf(e.target) > -1 && valor(e.target)) avisa(e.target, false);
+    guarda();
+  });
+  form.addEventListener('change', guarda);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var faltando = campos.filter(function (c) { var f = !valor(c); avisa(c, f); return f; });
+    if (faltando.length) {
+      faltando[0].focus({ preventScroll: true });
+      faltando[0].parentNode.scrollIntoView({ block: 'center' });
+      return;
+    }
+    guarda();
+    var mensagem = [
+      'Oi! Vim pelo site do Studio Vitu, na parte de ideias.',
+      'Nome: ' + valor(campos[0]),
+      'Instagram: ' + valor(campos[1]),
+      'Minha ideia: ' + valor(campos[2]),
+      'Formato que imagino: ' + (marcado('formato') || 'não marquei'),
+      'Material: ' + (marcado('material') || 'não marquei'),
+      'Quero aparecer como collab: ' + (marcado('collab') || 'não marquei')
+    ].join('\n');
+    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensagem);
+    document.getElementById('link').href = url;
+    document.getElementById('denovo').hidden = false;
+    // Na mesma aba: o navegador do Instagram costuma bloquear janela nova.
+    window.location.href = url;
+  });
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  document.addEventListener('touchstart', function () {}, { passive: true }); // :active no toque do iPhone
+})();
+</script>
+</body>
+</html>
