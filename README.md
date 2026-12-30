@@ -8,7 +8,7 @@ Site do link da bio do @studiovitu, em duas páginas:
 O estilo das duas fica em `assets/site.css`. Mudou o CSS? Aumenta o número em `site.css?v=1` nas duas páginas, senão o celular de quem já visitou continua com o antigo.
 
 ## Formulário de ideias
-Não manda e-mail e não salva em banco: monta a mensagem e abre o WhatsApp com ela pronta.
+Guarda a ideia num banco no Cloudflare (`var API` em `ideia/index.html`). Se o banco falhar, oferece mandar pelo WhatsApp. Com `API` vazio, volta a mandar só pelo WhatsApp.
 O que a pessoa digitou fica guardado só na aba dela, pra não perder se ela voltar.
 
 ## Trocar o número do WhatsApp
