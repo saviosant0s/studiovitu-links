@@ -14,13 +14,34 @@
 <link rel="icon" href="../assets/logo.png">
 <link rel="preload" href="../assets/jost-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=1">
+<style>
+[hidden] { display: none !important; }
+body { min-height: 100vh; min-height: 100dvh; } /* papel até embaixo na tela de confirmação */
+.recado { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; } /* isca pra robô */
+.uso { margin-top: 18px; font-size: 15px; line-height: 1.4; }
+.botao:disabled { opacity: .65; }
+.falhou { margin-top: 24px; padding: 18px; border: 3px dashed var(--choco); border-radius: 20px; }
+.falhou a { display: inline-block; padding: 10px 0 2px; font-weight: 700; }
+/* enviou: a tampa fecha e o pote dá uma sacudida */
+.fechou .tampa { animation: fecha .5s .15s cubic-bezier(.3, 1.3, .5, 1) both; }
+.fechou .palavra { animation: desce .4s both; }
+.fechou .pote { animation: guardou .5s .6s; transform-origin: 50% 100%; }
+@keyframes fecha { from { transform: translate(5%, -13%) rotate(17deg); } to { transform: none; } }
+@keyframes desce { from { transform: translateY(-9%) scale(1.06); } to { transform: none; } }
+@keyframes guardou { 25% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }
+.pronto p { margin-top: 24px; }
+.pronto .botao { margin-top: 30px; }
+.pronto .volta { margin-top: 20px; text-align: center; }
+.pronto .volta a { display: inline-block; padding: 10px; font-weight: 700; }
+.chamada h1:focus { outline: 0; }
+</style>
 </head>
 <body>
 <main>
   <a href="../" aria-label="Studio Vitu, voltar pro início" style="display:inline-block"><img class="logo" src="../assets/logo.svg" alt="" width="677" height="234"></a>
 
-  <div class="chamada">
-    <h1 class="forte">Tem uma ideia guardada aí?</h1>
+  <div class="chamada" id="chamada">
+    <h1 class="forte" id="titulo" tabindex="-1">Tem uma ideia guardada aí?</h1>
     <div class="pote" aria-hidden="true">
       <img src="../assets/pote-vidro.webp" alt="">
       <img class="palavra" src="../assets/pote-ideia.webp" alt="">
@@ -28,6 +49,7 @@
     </div>
   </div>
 
+  <div id="conta">
   <div class="abertura">
     <p>Se a ideia for boa e couber no Studio Vitu, eu produzo contigo, sem custo, e a gente posta em colaboração.</p>
     <p>Não é orçamento e não é serviço: é ideia que vira arte. Eu avalio cada uma e escolho as que fazem sentido pro perfil, sem promessa de fazer todas.</p>
@@ -79,25 +101,43 @@
       </div>
     </fieldset>
 
-    <button class="botao" type="submit">
-      <svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
-      <span>Enviar pelo WhatsApp</span>
+    <div class="recado" aria-hidden="true"><label for="recado">Deixa vazio</label><input type="text" id="recado" tabindex="-1" autocomplete="off"></div>
+
+    <button class="botao" id="enviar" type="submit">
+      <span id="rotulo">Enviar ideia</span>
       <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h10.6l-4.3-4.3L12.7 5.3 19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
     </button>
-    <p class="denovo" id="denovo" hidden>O WhatsApp não abriu? <a href="#" id="link">Toca aqui</a>.</p>
+    <p class="uso">Teu nome e teu @ ficam guardados só pra eu te responder sobre a ideia. Quer que eu apague? Me chama no @studiovitu.</p>
+    <div class="falhou" id="falhou" role="alert" hidden>
+      <p>Não consegui guardar tua ideia agora. O que tu escreveu continua aqui: tenta de novo ou manda direto pra mim.</p>
+      <a href="#" id="zap">Mandar pelo WhatsApp</a>
+    </div>
   </form>
+  </div>
+
+  <div class="pronto" id="pronto" hidden>
+    <p>Eu avalio cada uma. Se a tua couber no perfil, te chamo no <b id="quem"></b>.</p>
+    <button class="botao" id="outra" type="button"><span>Mandar outra ideia</span>
+      <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h10.6l-4.3-4.3L12.7 5.3 19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
+    </button>
+    <p class="volta"><a href="../">Voltar pro início</a></p>
+  </div>
 
   <footer class="rodape">© <span id="ano">2026</span> Studio Vitu</footer>
 </main>
 
 <script>
 (function () {
-  // Número que recebe as ideias (55 + DDD + número). Pra trocar, é só aqui.
+  // Endereço do Worker no Cloudflare, sem barra no fim. Vazio = manda pelo WhatsApp, como antes.
+  var API = 'https://ideias.s4viosantosrocha.workers.dev';
+  // Plano B, se o banco falhar (55 + DDD + número).
   var WHATSAPP = '5575988926392';
 
-  var form = document.getElementById('ideia');
-  var campos = ['nome', 'arroba', 'texto'].map(function (id) { return document.getElementById(id); });
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('ideia');
+  var campos = ['nome', 'arroba', 'texto'].map($);
   var escolhas = ['formato', 'material', 'collab'];
+  var chegou = Date.now(), envio = '', mandando = false;
 
   function marcado(nome) {
     var i = form.querySelector('input[name="' + nome + '"]:checked');
@@ -109,15 +149,25 @@
     return v ? '@' + v : '';
   }
   function valor(c) { return c.id === 'arroba' ? arroba(c.value) : c.value.trim(); }
+  function certo(c) { return c.id === 'arroba' ? /^@[A-Za-z0-9._]{1,30}$/.test(valor(c)) : !!valor(c); }
   function avisa(c, falta) {
+    if (c.id === 'arroba') $('falta-arroba').textContent = valor(c) ? 'Esse @ tá estranho. Confere?' : 'Faltou teu @.';
     c.parentNode.classList.toggle('faltou', falta);
     if (falta) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
   }
+  function mostraFalta(lista) {
+    lista[0].focus({ preventScroll: true });
+    lista[0].parentNode.scrollIntoView({ block: 'center' });
+  }
+  // Cada ideia leva um número próprio: se a pessoa tocar duas vezes, o banco guarda uma só.
+  function novoEnvio() {
+    return [].map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
 
-  // Guarda o que foi digitado só nesta aba: se a pessoa for no WhatsApp e voltar, está tudo lá.
+  // Guarda o que foi digitado só nesta aba: se a pessoa sair e voltar, está tudo lá.
   function guarda() {
     try {
-      var d = {};
+      var d = { envio: envio };
       campos.forEach(function (c) { d[c.id] = c.value; });
       escolhas.forEach(function (n) { d[n] = marcado(n); });
       sessionStorage.setItem('ideia', JSON.stringify(d));
@@ -125,28 +175,21 @@
   }
   try {
     var d = JSON.parse(sessionStorage.getItem('ideia') || '{}');
-    campos.forEach(function (c) { if (d[c.id] && !c.value) c.value = d[c.id]; });
+    envio = d.envio || '';
+    campos.forEach(function (c) { if (d[c.id] && !c.value) { c.value = d[c.id]; chegou = 0; } });
     escolhas.forEach(function (n) {
       form.querySelectorAll('input[name="' + n + '"]').forEach(function (i) { if (i.value === d[n]) i.checked = true; });
     });
   } catch (e) {}
 
   form.addEventListener('input', function (e) {
-    if (campos.indexOf(e.target) > -1 && valor(e.target)) avisa(e.target, false);
+    if (campos.indexOf(e.target) > -1 && certo(e.target)) avisa(e.target, false);
     guarda();
   });
   form.addEventListener('change', guarda);
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var faltando = campos.filter(function (c) { var f = !valor(c); avisa(c, f); return f; });
-    if (faltando.length) {
-      faltando[0].focus({ preventScroll: true });
-      faltando[0].parentNode.scrollIntoView({ block: 'center' });
-      return;
-    }
-    guarda();
-    var mensagem = [
+  function linkZap() {
+    return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent([
       'Oi! Vim pelo site do Studio Vitu, na parte de ideias.',
       'Nome: ' + valor(campos[0]),
       'Instagram: ' + valor(campos[1]),
@@ -154,15 +197,70 @@
       'Formato que imagino: ' + (marcado('formato') || 'não marquei'),
       'Material: ' + (marcado('material') || 'não marquei'),
       'Quero aparecer como collab: ' + (marcado('collab') || 'não marquei')
-    ].join('\n');
-    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensagem);
-    document.getElementById('link').href = url;
-    document.getElementById('denovo').hidden = false;
-    // Na mesma aba: o navegador do Instagram costuma bloquear janela nova.
-    window.location.href = url;
+    ].join('\n'));
+  }
+
+  function ocupado(sim) {
+    mandando = sim;
+    $('enviar').disabled = sim;
+    $('rotulo').textContent = sim ? 'Guardando…' : 'Enviar ideia';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (mandando) return;
+    $('falhou').hidden = true;
+    var faltando = campos.filter(function (c) { var f = !certo(c); avisa(c, f); return f; });
+    if (faltando.length) { mostraFalta(faltando); return; }
+    if (!envio) envio = novoEnvio();
+    guarda();
+    if (!API) { window.location.href = linkZap(); return; }
+
+    ocupado(true);
+    var corta = window.AbortController ? new AbortController() : null;
+    var relogio = setTimeout(function () { if (corta) corta.abort(); }, 15000);
+    fetch(API + '/api/ideias', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: corta ? corta.signal : undefined,
+      body: JSON.stringify({
+        id: envio, nome: valor(campos[0]), arroba: valor(campos[1]), ideia: valor(campos[2]),
+        formato: marcado('formato'), material: marcado('material'), collab: marcado('collab'),
+        recado: $('recado').value, tempo: Date.now() - chegou
+      })
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (r.ok && j.ok) { foi(); return; }
+        var c = r.status === 400 && $(j.erro);
+        if (c && campos.indexOf(c) > -1) { avisa(c, true); mostraFalta([c]); return; }
+        throw new Error(j.erro);
+      });
+    }).catch(function () {
+      $('zap').href = linkZap();
+      $('falhou').hidden = false;
+      $('falhou').scrollIntoView({ block: 'center' });
+    }).then(function () { clearTimeout(relogio); ocupado(false); });
   });
 
-  document.getElementById('ano').textContent = new Date().getFullYear();
+  function foi() {
+    $('quem').textContent = valor(campos[1]);
+    try { sessionStorage.removeItem('ideia'); } catch (e) {}
+    envio = '';
+    campos[2].value = ''; // nome e @ ficam, caso queira mandar outra
+    form.querySelectorAll('input[type="radio"]').forEach(function (i) { i.checked = false; });
+    tela(true);
+  }
+  function tela(enviada) {
+    $('conta').hidden = enviada;
+    $('pronto').hidden = !enviada;
+    $('titulo').textContent = enviada ? 'Tua ideia tá no pote.' : 'Tem uma ideia guardada aí?';
+    $('chamada').classList.toggle('fechou', enviada);
+    window.scrollTo(0, 0);
+    $('titulo').focus({ preventScroll: true });
+  }
+  $('outra').addEventListener('click', function () { chegou = 0; tela(false); });
+
+  $('ano').textContent = new Date().getFullYear();
   document.addEventListener('touchstart', function () {}, { passive: true }); // :active no toque do iPhone
 })();
 </script>
